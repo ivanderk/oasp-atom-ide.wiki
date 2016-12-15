@@ -20,16 +20,36 @@ ATOM_HOME: needs to point to the config directory in the cloned repository.
 ATOM_BIN: needs to point to the directory containing the Atom binary files.
 After this you can install the required packages by running the command:
 
+[source,bash]
+----
 restorepackages.(bat|sh)
+----
 
 After which Atom will be ready to run. You can start it by running the command:
 
+[source,bash]
+----
 runatom.(bat|sh)
+----
 
 == Install node packages
 
 In order to use the packages in Atom you need the corresponding tool chain installed: tools like Typescript etc. All relevant tools can be installed with the following command (note that Node.js must be installed; a version of node is avaiable in the OASP IDE / Devonfw Dist).
 
+[source,bash]
+----
 npm install -g babel-cli typescript jshint
+----
 
 Note that this installs the node modules globally on the system, a practice which is recommended against by some projects (Babel in particular). Install the packages locally in a project directory if that is more to your liking.
+
+== Proxy configuration
+
+In case you need to access the Internet through a proxy server, you must configure this in the file config/.apmrc. There you´ll find the config for the proxy commented out. Remove the comments and set the correct data. For example: 
+
+[source,properties]
+----
+proxy=http://1.0.0.10:8080
+https-Proxy=http://1.0.0.10:8080
+strict-ssl = false
+----
